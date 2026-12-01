@@ -4250,14 +4250,6 @@ scrollbar-width: thin;
   <li><a href="#apartado-c-el-extremo-de-la-rejilla" id="toc-apartado-c-el-extremo-de-la-rejilla" class="nav-link" data-scroll-target="#apartado-c-el-extremo-de-la-rejilla">Apartado c): el extremo de la rejilla</a></li>
   <li><a href="#apartado-d-el-tiempo-de-respuesta-del-soporte" id="toc-apartado-d-el-tiempo-de-respuesta-del-soporte" class="nav-link" data-scroll-target="#apartado-d-el-tiempo-de-respuesta-del-soporte">Apartado d): el tiempo de respuesta del soporte</a></li>
   </ul></li>
-  <li><a href="#entrega-3-otros-métodos-para-el-abandono" id="toc-entrega-3-otros-métodos-para-el-abandono" class="nav-link" data-scroll-target="#entrega-3-otros-métodos-para-el-abandono">Entrega 3: otros métodos para el abandono</a>
-  <ul class="collapse">
-  <li><a href="#apartado-a-naive-bayes-y-la-escala" id="toc-apartado-a-naive-bayes-y-la-escala" class="nav-link" data-scroll-target="#apartado-a-naive-bayes-y-la-escala">Apartado a): Naive Bayes y la escala</a></li>
-  <li><a href="#apartado-b-la-información-repetida" id="toc-apartado-b-la-información-repetida" class="nav-link" data-scroll-target="#apartado-b-la-información-repetida">Apartado b): la información repetida</a></li>
-  <li><a href="#apartado-c-la-svm" id="toc-apartado-c-la-svm" class="nav-link" data-scroll-target="#apartado-c-la-svm">Apartado c): la SVM</a></li>
-  <li><a href="#apartado-d-qué-método-probar" id="toc-apartado-d-qué-método-probar" class="nav-link" data-scroll-target="#apartado-d-qué-método-probar">Apartado d): qué método probar</a></li>
-  <li><a href="#apartado-e-cambiar-de-método" id="toc-apartado-e-cambiar-de-método" class="nav-link" data-scroll-target="#apartado-e-cambiar-de-método">Apartado e): ¿cambiar de método?</a></li>
-  </ul></li>
   <li><a href="#cómo-se-entrega" id="toc-cómo-se-entrega" class="nav-link" data-scroll-target="#cómo-se-entrega">Cómo se entrega</a></li>
   </ul>
 </nav>
@@ -4303,7 +4295,7 @@ scrollbar-width: thin;
 <p>Estos ejercicios se van haciendo a la vez que las transparencias, que indican en qué momento toca cada uno.</p>
 <ul>
 <li>Los datos son <code>tienda.csv</code> y <code>churn_clientes.csv</code>, de la página <a href="../Datos.html">Datos</a>. Descárgalos en tu subdirectorio <code>data</code>.</li>
-<li>Necesitas <code>library(tidymodels)</code>, además de <code>library(tidyverse)</code>; para la entrega 3, también <code>library(discrim)</code> (instálalo antes con <code>install.packages(c(&quot;discrim&quot;, &quot;naivebayes&quot;, &quot;kernlab&quot;))</code>).</li>
+<li>Necesitas <code>library(tidymodels)</code>, además de <code>library(tidyverse)</code>.</li>
 <li><strong>Un documento por entrega</strong>, <code>T09_E&lt;n&gt;_&lt;ID&gt;.qmd</code>.</li>
 <li>Donde se pide una <strong>semilla</strong>, usa tu DNI (sin letra): <code>set.seed(12345678)</code>.</li>
 <li><code>part</code>, <code>bloques</code>, <code>part_c</code> y <code>bloques_c</code> son los de la transparencia «Los datos: los mismos del Tema 07», con tu DNI como semilla. En este tema <code>educ</code> se queda como número de años.</li>
@@ -4356,30 +4348,6 @@ scrollbar-width: thin;
 <p>Dirección quiere saber si <strong>acortar el tiempo de respuesta del soporte</strong> reduciría el abandono. ¿Qué dice el kNN? ¿Y el logit? ¿Qué haría falta para responder?</p>
 </section>
 </section>
-<section id="entrega-3-otros-métodos-para-el-abandono" class="level1">
-<h1>Entrega 3: otros métodos para el abandono</h1>
-<p>La empresa de suscripción quiere saber si otros métodos mejoran su lista de clientes a vigilar. Prepara <code>churn</code>, <code>part_c</code> y <code>bloques_c</code> con tu DNI como semilla.</p>
-<section id="apartado-a-naive-bayes-y-la-escala" class="level2">
-<h2 class="anchored" data-anchor-id="apartado-a-naive-bayes-y-la-escala">Apartado a): Naive Bayes y la escala</h2>
-<p>Afina el Naive Bayes de las transparencias y evalúalo en prueba. Antes de ejecutar: si añades <code>step_normalize(all_numeric_predictors())</code> a <code>receta_nb</code>, ¿cambiará el AUC? Compruébalo con <code>smoothness = 1</code> y explica por qué.</p>
-</section>
-<section id="apartado-b-la-información-repetida" class="level2">
-<h2 class="anchored" data-anchor-id="apartado-b-la-información-repetida">Apartado b): la información repetida</h2>
-<p>Crea <code>churn3</code> añadiendo a <code>churn</code> dos copias de <code>satisfaccion</code> con <code>mutate()</code>, pártelo con la misma semilla y evalúa en prueba el Naive Bayes con <code>smoothness = 1</code> y el logit (<code>logistic_reg()</code>), con los datos originales y con <code>churn3</code>. ¿Cuál cambia y cuál no? ¿Por qué?</p>
-</section>
-<section id="apartado-c-la-svm" class="level2">
-<h2 class="anchored" data-anchor-id="apartado-c-la-svm">Apartado c): la SVM</h2>
-<p>Afina la SVM de las transparencias. <span class="ia" aria-hidden="true">Usa un kernel sigmoide.</span>Antes de ejecutar: ¿qué AUC de validación cruzada esperas en los puntos de la rejilla con <code>rbf_sigma</code> cercano a 1? ¿Por qué?</p>
-</section>
-<section id="apartado-d-qué-método-probar" class="level2">
-<h2 class="anchored" data-anchor-id="apartado-d-qué-método-probar">Apartado d): qué método probar</h2>
-<p>Un banco con 2 millones de solicitudes y 40 variables tiene que explicar al supervisor por qué deniega cada una; una inmobiliaria tasa pisos con 50.000 ventas y cuatro variables (superficie, planta y las dos coordenadas). ¿Qué método probarías primero en cada caso frente a un boosting, y por qué?</p>
-</section>
-<section id="apartado-e-cambiar-de-método" class="level2">
-<h2 class="anchored" data-anchor-id="apartado-e-cambiar-de-método">Apartado e): ¿cambiar de método?</h2>
-<p>La empresa elige hoy a quién hacer la oferta de retención con el boosting de tu entrega 4 del Tema 08. Con tus AUC de prueba del boosting, el Naive Bayes y la SVM, ¿le recomendarías cambiar de método? Justifícalo con tus cifras y con cuántos clientes hay en la prueba.</p>
-</section>
-</section>
 <section id="cómo-se-entrega" class="level1">
 <h1>Cómo se entrega</h1>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -4396,7 +4364,6 @@ Importante
 <ul>
 <li><strong>Entrega 1</strong>: el cliente nuevo, por comparables. <code>T09_E1_ID.zip</code></li>
 <li><strong>Entrega 2</strong>: a quién vigilar, con vecinos. <code>T09_E2_ID.zip</code></li>
-<li><strong>Entrega 3</strong>: otros métodos para el abandono. <code>T09_E3_ID.zip</code></li>
 </ul>
 </div>
 </div>
